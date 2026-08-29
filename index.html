@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JobTrack – Job Application Tracker</title>
+<meta name="description" content="Track your job applications, interviews, and offers in one organized dashboard." />
+
+<!-- Fonts: Sora for display/headings, Inter for body & data -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============ MOBILE OVERLAY (for sidebar) ============ -->
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<div class="app-shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M9 16.5L14 21.5L23 10.5" stroke="url(#brandGrad)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="brandGrad" x1="9" y1="10.5" x2="23" y2="21.5" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#818CF8"/>
+              <stop offset="1" stop-color="#C084FC"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <span class="brand-name">JobTrack</span>
+        <span class="brand-sub">Application Tracker</span>
+      </div>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Primary navigation">
+      <button class="nav-item is-active" data-view="dashboard">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="5" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="12" width="7" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="16" width="7" height="5" rx="2" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-view="applications">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><path d="M8 3h8a2 2 0 0 1 2 2v14a1 1 0 0 1-1.45.9L12 17.5l-4.55 2.4A1 1 0 0 1 6 19V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8h6M9 11.5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Applications</span>
+      </button>
+      <button class="nav-item" data-action="add-application">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Add Application</span>
+      </button>
+      <button class="nav-item" data-view="settings">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 13a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.04 1.56V19a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 17.35a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.64 13a1.7 1.7 0 0 0-1.56-1.04H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.64a1.7 1.7 0 0 0 1.04-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.65a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.36 9a1.7 1.7 0 0 0 1.56 1.04H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <span class="user-avatar">AJ</span>
+        <div class="user-meta">
+          <span class="user-name">Alex Johnson</span>
+          <span class="user-role">Job Seeker</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main-area">
+
+    <!-- ============ TOPBAR ============ -->
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+
+      <h1 class="page-title" id="pageTitle">Dashboard</h1>
+
+      <div class="topbar-search">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m21 21-3.8-3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input type="search" id="topSearch" placeholder="Search company or position…" aria-label="Search applications" />
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="notifBtn" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M6 8a6 6 0 1 1 12 0c0 4.5 1.5 6 2 6.5H4c.5-.5 2-2 2-6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 19a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="notif-dot"></span>
+        </button>
+        <button class="topbar-avatar" aria-label="Alex Johnson profile">AJ</button>
+      </div>
+    </header>
+
+    <!-- ============ CONTENT ============ -->
+    <main class="content" id="content">
+
+      <!-- ================= DASHBOARD VIEW ================= -->
+      <section class="view" id="view-dashboard" data-view-panel="dashboard">
+
+        <div class="welcome-row">
+          <div>
+            <h2 class="welcome-title">Good morning, Alex <span aria-hidden="true">👋</span></h2>
+            <p class="welcome-sub">Track your job search and stay organized.</p>
+          </div>
+          <button class="btn btn-primary" data-action="add-application">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            Add Application
+          </button>
+        </div>
+
+        <!-- STAT CARDS -->
+        <div class="stats-grid" id="statsGrid" aria-label="Application statistics"></div>
+
+        <div class="dashboard-grid">
+          <!-- STATUS DISTRIBUTION -->
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Application Overview</h3>
+              <span class="panel-sub">Status distribution</span>
+            </div>
+            <div class="overview-body" id="overviewBody"></div>
+          </div>
+
+          <!-- RECENT APPLICATIONS -->
+          <div class="panel panel-wide">
+            <div class="panel-head">
+              <h3>Recent Applications</h3>
+              <button class="link-btn" data-view="applications">View all</button>
+            </div>
+            <div id="recentList" class="recent-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= APPLICATIONS VIEW ================= -->
+      <section class="view" id="view-applications" data-view-panel="applications" hidden>
+
+        <div class="apps-toolbar">
+          <div class="apps-search">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m21 21-3.8-3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input type="search" id="appsSearch" placeholder="Search company or position…" aria-label="Search applications" />
+          </div>
+
+          <div class="apps-filters">
+            <select id="filterStatus" aria-label="Filter by status">
+              <option value="all">All Status</option>
+              <option value="Applied">Applied</option>
+              <option value="Interview">Interview</option>
+              <option value="Selected">Selected</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+
+            <select id="filterType" aria-label="Filter by job type">
+              <option value="all">All Job Types</option>
+              <option value="Full-time">Full-time</option>
+              <option value="Part-time">Part-time</option>
+              <option value="Internship">Internship</option>
+              <option value="Contract">Contract</option>
+              <option value="Freelance">Freelance</option>
+            </select>
+
+            <select id="sortBy" aria-label="Sort applications">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="az">Company A–Z</option>
+              <option value="za">Company Z–A</option>
+            </select>
+
+            <button class="btn btn-primary btn-sm" data-action="add-application">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              Add
+            </button>
+          </div>
+        </div>
+
+        <p class="results-count" id="resultsCount"></p>
+
+        <!-- Desktop table -->
+        <div class="table-wrap">
+          <table class="apps-table">
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Position</th>
+                <th>Location</th>
+                <th>Date Applied</th>
+                <th>Job Type</th>
+                <th>Status</th>
+                <th class="th-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="appsTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Mobile cards -->
+        <div class="apps-cards" id="appsCards"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M8 3h8a2 2 0 0 1 2 2v14a1 1 0 0 1-1.45.9L12 17.5l-4.55 2.4A1 1 0 0 1 6 19V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>No applications yet</h3>
+          <p>Start tracking your job search by adding your first application.</p>
+          <button class="btn btn-primary" data-action="add-application">+ Add Application</button>
+        </div>
+      </section>
+
+      <!-- ================= SETTINGS VIEW ================= -->
+      <section class="view" id="view-settings" data-view-panel="settings" hidden>
+        <div class="settings-grid">
+
+          <div class="panel">
+            <div class="panel-head"><h3>Profile</h3></div>
+            <div class="form-grid">
+              <label class="field">
+                <span>Name</span>
+                <input type="text" id="settingsName" value="Alex Johnson" />
+              </label>
+              <label class="field">
+                <span>Email</span>
+                <input type="email" id="settingsEmail" value="alex.johnson@email.com" />
+              </label>
+              <label class="field">
+                <span>Job Title</span>
+                <input type="text" id="settingsTitle" value="Frontend Developer" />
+              </label>
+              <button class="btn btn-primary btn-sm" id="saveProfileBtn" type="button">Save Profile</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h3>Preferences</h3></div>
+            <div class="toggle-row">
+              <div>
+                <p class="toggle-title">Email notifications</p>
+                <p class="toggle-sub">Get notified about application reminders.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggleEmail" checked />
+                <span class="switch-track"></span>
+              </label>
+            </div>
+            <div class="toggle-row">
+              <div>
+                <p class="toggle-title">Compact view</p>
+                <p class="toggle-sub">Show more applications with tighter spacing.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggleCompact" />
+                <span class="switch-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h3>Theme</h3></div>
+            <div class="theme-options">
+              <button class="theme-card" data-theme="light">
+                <span class="theme-preview theme-preview-light"></span>
+                <span>Light mode</span>
+              </button>
+              <button class="theme-card" data-theme="dark">
+                <span class="theme-preview theme-preview-dark"></span>
+                <span>Dark mode</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ============ ADD / EDIT MODAL ============ -->
+<div class="modal-overlay" id="formModalOverlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="formModalTitle">
+    <div class="modal-head">
+      <h2 id="formModalTitle">Add Application</h2>
+      <button class="modal-close" id="formModalClose" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <form id="appForm" class="modal-body" novalidate>
+      <input type="hidden" id="appId" />
+
+      <div class="form-grid form-grid-2">
+        <label class="field">
+          <span>Company Name <em>*</em></span>
+          <input type="text" id="fCompany" placeholder="e.g. Google" />
+          <small class="field-error" id="err-fCompany"></small>
+        </label>
+
+        <label class="field">
+          <span>Job Position <em>*</em></span>
+          <input type="text" id="fPosition" placeholder="e.g. Frontend Developer" />
+          <small class="field-error" id="err-fPosition"></small>
+        </label>
+
+        <label class="field">
+          <span>Location</span>
+          <input type="text" id="fLocation" placeholder="e.g. Bengaluru, India" />
+        </label>
+
+        <label class="field">
+          <span>Application Date <em>*</em></span>
+          <input type="date" id="fDate" />
+          <small class="field-error" id="err-fDate"></small>
+        </label>
+
+        <label class="field">
+          <span>Job Type</span>
+          <select id="fJobType">
+            <option>Full-time</option>
+            <option>Part-time</option>
+            <option>Internship</option>
+            <option>Contract</option>
+            <option>Freelance</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Status <em>*</em></span>
+          <select id="fStatus">
+            <option value="">Select status</option>
+            <option>Applied</option>
+            <option>Interview</option>
+            <option>Selected</option>
+            <option>Rejected</option>
+          </select>
+          <small class="field-error" id="err-fStatus"></small>
+        </label>
+
+        <label class="field field-span2">
+          <span>Job URL</span>
+          <input type="url" id="fUrl" placeholder="https://…" />
+        </label>
+
+        <label class="field field-span2">
+          <span>Notes</span>
+          <textarea id="fNotes" rows="3" placeholder="Anything worth remembering about this role or interview…"></textarea>
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="cancelFormBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="submitFormBtn">Add Application</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ DELETE CONFIRM MODAL ============ -->
+<div class="modal-overlay" id="deleteModalOverlay" hidden>
+  <div class="modal modal-sm" role="alertdialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-body modal-body-center">
+      <div class="modal-warn-icon">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 9v4M12 17h.01M10.3 3.9 2.6 17.5A1.8 1.8 0 0 0 4.2 20h15.6a1.8 1.8 0 0 0 1.6-2.5L13.7 3.9a1.8 1.8 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      </div>
+      <h2 id="deleteModalTitle">Delete Application?</h2>
+      <p>Are you sure you want to remove this application?</p>
+      <div class="modal-actions modal-actions-center">
+        <button class="btn btn-ghost" id="cancelDeleteBtn">Cancel</button>
+        <button class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TOAST CONTAINER ============ -->
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
